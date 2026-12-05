@@ -109,6 +109,15 @@ window.AUDIO = (function () {
       case "wave": noise(t, 3, { f: 80, f2: 2400, q: 1, vol: 0.5 }); note(hz(36), t, 3, { type: "sine", vol: 0.25, slide: hz(48) }); break;
       case "star": [84, 88, 91, 96].forEach(function (m, i) { note(hz(m), t + i * 0.09, 0.7, { type: "triangle", vol: 0.1 }); }); break;
       case "choice": note(hz(76), t, 0.2, { type: "triangle", vol: 0.1 }); note(hz(83), t + 0.08, 0.3, { type: "triangle", vol: 0.1 }); break;
+      // ---- cutscene sounds
+      case "launch": noise(t, 7, { type: "lowpass", f: 90, f2: 260, vol: 0.9 }); noise(t + 0.2, 6.5, { f: 600, f2: 180, q: 0.7, vol: 0.35 }); note(31, t, 7, { type: "sawtooth", vol: 0.12, lp: 110 }); note(46, t + 0.3, 6, { type: "sawtooth", vol: 0.06, lp: 160 }); break;
+      case "thunder": noise(t, 0.15, { f: 3000, q: 0.5, vol: 0.5 }); noise(t + 0.05, 3.2, { type: "lowpass", f: 220, f2: 60, vol: 0.9 }); noise(t + 0.4, 2.2, { type: "lowpass", f: 120, vol: 0.5 }); break;
+      case "chord": (arg || [62, 66, 69, 74]).forEach(function (m, i) { note(hz(m), t + i * 0.06, 1.4, { type: "triangle", vol: 0.07, vib: true }); note(hz(m + 12), t + i * 0.06, 0.8, { type: "sine", vol: 0.03 }); }); break;
+      case "shutter": noise(t, 0.05, { f: 4000, q: 1, vol: 0.35 }); noise(t + 0.09, 0.06, { f: 2500, q: 1, vol: 0.3 }); note(hz(100), t + 0.12, 0.5, { type: "sine", vol: 0.04, slide: hz(88) }); break;
+      case "engine": noise(t, 2.4, { f: 120, f2: 400, q: 3, vol: 0.45 }); note(hz(33), t, 2.4, { type: "sawtooth", vol: 0.12, lp: 400, slide: hz(45) }); break;
+      case "rain": noise(t, 6, { type: "highpass", f: 3000, vol: 0.12 }); noise(t, 6, { f: 1200, q: 0.5, vol: 0.06 }); break;
+      case "heartbeat": [0, 0.22].forEach(function (d) { note(55, t + d, 0.2, { type: "sine", vol: 0.35, slide: 40 }); }); break;
+      case "swell": [57, 64, 69, 73, 76].forEach(function (m, i) { note(hz(m), t + i * 0.25, 4.5 - i * 0.25, { type: "triangle", vol: 0.06, a: 1.4, vib: true }); }); break;
     }
   }
 

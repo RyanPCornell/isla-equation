@@ -29,3 +29,6 @@ window.__peek = async function (world, stage) {
   return __state();
 };
 window.__unpeek = function () { ["spellUI", "kb", "hud", "dialog", "mathUI"].forEach(function (id) { var e = document.getElementById(id); if (e) e.style.visibility = ""; }); };
+// play a cutscene by hand: __cine("launch") then __cadv(seconds) between screenshots
+window.__cine = function (name) { window.__unpeek(); document.body.className = ""; window.__cdone = false; CINE.play(name).then(function () { window.__cdone = true; }); return name; };
+window.__cadv = async function (sec) { for (var k = 0; k < sec * 4 && !window.__cdone; k++) { __adv(0.25); __tickTimers(250); await new Promise(function (r) { __realST(r, 4); }); } return { done: window.__cdone, errs: __errs.slice(0, 5) }; };

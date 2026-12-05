@@ -155,6 +155,6 @@
   CAST.HATS.forEach(function (h) {
     var w = byId[h.id];
     if (w) { h.world = w; h.name = SOUV[w][1]; h.from = SOUV[w][2]; h.stars = 0; h.quest = false; }
-    else { h.world = null; if (h.id === "jester") { h.stars = 60; h.from = "the team (earn 60 stars)"; } else if (h.quest) { h.stars = 100; h.from = "earn 100 stars"; } }
+    else { h.world = null; if (h.id === "jester") { h.name = "Jester's Hood"; h.stars = 60; h.from = "the team (earn 60 stars)"; } else if (h.quest) { h.stars = 100; h.from = "earn 100 stars"; } }
   });
 })();

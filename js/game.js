@@ -401,7 +401,7 @@ window.GAME = (function () {
     C.tween(1.5, function (k) { W.vivid.set(C.lerp(from, to, k)); });
     if (P.letters.length >= WD.letters.length) setTimeout(function () { refreshBeacon(); if (!SD().gate) return; busy = true; target = null; say(WD.gotAll).then(function () { busy = false; }); }, 1100);
   }
-  // Kuromi's souvenir, hidden somewhere off the path
+  // a souvenir hat, hidden somewhere off the path
   function buildHat() {
     if (hatItem) { W.scene.remove(hatItem); hatItem = null; }
     var h = CAST.HATS.filter(function (x) { return x.world === WD.id; })[0];
@@ -417,7 +417,7 @@ window.GAME = (function () {
     P.hats.push(h.id); saveP(); AUDIO.sfx("star"); drawSlots();
     C.burst(W.scene, isla.position.clone().add(V(0, 1.5, 0)), { color: "#ff7ab8", n: 90, speed: 7 });
     busy = true; target = null;
-    say([["kuromi", "Ooh! That's my " + h.name + "! I got it from " + h.from + ". You can have it. Wear it from the Wardrobe on the title screen. You'll look almost as cool as me."]]).then(function () { busy = false; });
+    say([["grace", "A souvenir! The " + h.name + ", from " + h.from + ". Keep it, apprentice. You can wear it from the Wardrobe on the title screen."]]).then(function () { busy = false; });
   }
 
   // ---------------------------------------------------------------- NPCs and side quests
